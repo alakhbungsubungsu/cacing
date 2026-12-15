@@ -12,7 +12,12 @@ public static class Art {
         Object.Destroy(g.GetComponent<Collider>()); // tabrakan dihitung dengan jarak
         var r = g.GetComponent<Renderer>();
         Material m;
-        if (!cache.TryGetValue(c, out m)) { m = new Material(r.sharedMaterial); m.color = c; cache[c] = m; }
+        if (!cache.TryGetValue(c, out m)) {
+            var baseMat = Resources.Load<Material>("ShaderLit");
+            m = new Material(baseMat != null ? baseMat : r.sharedMaterial);
+            m.color = c;
+            cache[c] = m;
+        }
         r.sharedMaterial = m;
         if (parent != null) g.transform.SetParent(parent, false);
         g.transform.localPosition = pos;
